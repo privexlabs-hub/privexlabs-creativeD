@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/privexlabs-design-system-4b47b58b-8af4-4ddf-8a71-c0d8c30c1d62/tokens/fonts.css">
+<script>window.OM_SCENES = '[{"name":"Noise","dur":5,"desc":"Scattered fragments of business data drift. Your business is full of data."},{"name":"Order","dur":5,"desc":"Fragments settle into an ordered grid and sit still. Most of it just sits there."},{"name":"Signal","dur":6,"desc":"Orthogonal routes connect the grid and brass signals travel. Connected, it starts to mean something."},{"name":"System","dur":6,"desc":"The grid regroups into four system layers inside a private boundary."},{"name":"Capability","dur":5,"desc":"Output routes leave the system into operations, customers and decisions."},{"name":"Mark","dur":7,"desc":"The boundary closes into the PrivexLabs mark. Your data. Your AI. Your infrastructure."}]';</script>
+<script>window.OM_PLAYBACK = '{"mode":"loop"}';</script>
+<style>html,body{margin:0;height:100%;background:#070B09;overflow:hidden}</style>
+</helmet>
+<div style="position:fixed;inset:0;background:#070B09">
+  <x-import component-from-global-scope="PXBrandStory" from="./animations-v3.jsx ./PrivexLabs/Source/brand-story.jsx" format="{{ format }}" h1="{{ h1 }}" h2="{{ h2 }}" h3="{{ h3 }}" h4="{{ h4 }}" h5="{{ h5 }}" tagline="{{ tagline }}" url="{{ url }}" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;format&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;16:9&quot;,&quot;9:16&quot;,&quot;1:1&quot;,&quot;4:5&quot;],&quot;default&quot;:&quot;16:9&quot;,&quot;tsType&quot;:&quot;'16:9'|'9:16'|'1:1'|'4:5'&quot;,&quot;section&quot;:&quot;Format&quot;},&quot;h1&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Your business is full of *data.*&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;h2&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Most of it just sits there.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;h3&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Connected, it starts to *mean* something.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;h4&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Built into a system you *control.*&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;h5&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Working inside your *business.*&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;tagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Your data. Your AI. *Your infrastructure.*&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;},&quot;url&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;privexlabs.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy (*word* = highlight)&quot;}}">
+class Component extends DCLogic {
+  renderVals() { const p = this.props; return { format: p.format ?? '16:9', h1: p.h1 ?? '', h2: p.h2 ?? '', h3: p.h3 ?? '', h4: p.h4 ?? '', h5: p.h5 ?? '', tagline: p.tagline ?? '', url: p.url ?? '' }; }
+}
+</script>
+</body>
+</html>

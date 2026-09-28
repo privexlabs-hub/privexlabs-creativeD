@@ -1,0 +1,35 @@
+{
+  "name": "privexlabs-creative-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PrivexLabs Creative Engine — the motion library, template studio, campaigns, social templates and brand film, ported from the Claude Design project to a frontend-only static site.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/lib-serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "kit": "node scripts/vendor-motion.mjs && node scripts/build-kit.mjs",
+    "render:library": "node scripts/render-library.mjs",
+    "build:all": "npm run kit && npm run build && npm run render:library && npm run build",
+    "spike:webcodecs": "node scripts/spike-webcodecs.mjs",
+    "lint:ds": "node scripts/verify-adherence.mjs",
+    "verify": "node scripts/verify-app.mjs && node scripts/verify-export.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-assets.mjs",
+    "verify:film": "node scripts/verify-film.mjs",
+    "audit": "node scripts/audit-responsive.mjs",
+    "vendor": "node scripts/vendor-motion.mjs"
+  },
+  "dependencies": {
+    "html-to-image": "1.11.13",
+    "jszip": "3.10.1",
+    "next": "16.3.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.8",
+    "@types/react-dom": "19.2.3",
+    "sharp": "^0.35.3",
+    "typescript": "5.9.3"
+  }
+}

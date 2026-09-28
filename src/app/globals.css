@@ -1,0 +1,15 @@
+@import "../design-system/styles.css";
+@import "./creative.css";
+
+/* App chrome for the Creative Engine. Everything the app writes on top of the design
+   system is prefixed `ce-` and set in tokens; the motion, film and artboard layers are
+   the design project's own pixel-exact spec and are exempt (see verify-adherence). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--color-surface); color: var(--color-text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+img, svg, canvas, video { max-width: 100%; }
+button { font: inherit; }
+a { color: var(--color-brand-primary); text-decoration: none; }
+a:hover { color: var(--color-brand-primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

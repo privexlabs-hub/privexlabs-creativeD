@@ -1,0 +1,44 @@
+/* The PrivexLabs design-system component CSS.
+   _ds_bundle.js injects these six stylesheets into document.head at runtime.
+   They are transcribed here verbatim as a real stylesheet so the styles exist
+   before first paint and survive a static export. Class names are the source's
+   own — the adherence contract and the design canvas both refer to them.
+   Nothing below is edited; app chrome uses the `os-` prefix instead. */
+.px-badge{font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--radius-round);border:1px solid}
+.px-badge__dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.px-btn{font-family:var(--font-sans);font-weight:600;border-radius:var(--radius-1);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background var(--duration-1) var(--ease-standard),border-color var(--duration-1) var(--ease-standard);text-decoration:none;box-sizing:border-box}
+.px-btn:disabled{opacity:.45;cursor:not-allowed}
+.px-btn--sm{height:32px;padding:0 12px;font-size:13px}
+.px-btn--md{height:40px;padding:0 16px;font-size:14px}
+.px-btn--lg{height:48px;padding:0 22px;font-size:15px}
+.px-btn--primary{background:var(--color-brand-primary);color:var(--color-text-on-brand)}
+.px-btn--primary:hover:not(:disabled){background:var(--color-brand-primary-hover)}
+.px-btn--secondary{background:transparent;color:var(--color-text-primary);border-color:var(--color-border-strong)}
+.px-btn--secondary:hover:not(:disabled){background:var(--color-surface-muted)}
+.px-btn--ghost{background:transparent;color:var(--color-brand-primary)}
+.px-btn--ghost:hover:not(:disabled){background:var(--color-surface-muted)}
+.px-btn--danger{background:var(--color-danger);color:#fff}
+.px-btn--danger:hover:not(:disabled){filter:brightness(.9)}
+.px-card{background:var(--color-surface-elevated);border:1px solid var(--color-border);border-radius:var(--radius-2);box-sizing:border-box}
+.px-card--interactive{transition:box-shadow var(--duration-1) var(--ease-standard),border-color var(--duration-1) var(--ease-standard);cursor:pointer}
+.px-card--interactive:hover{box-shadow:var(--shadow-1);border-color:var(--color-border-strong)}
+.px-table{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-size:13.5px;background:var(--color-surface-elevated);border:1px solid var(--color-border);border-radius:var(--radius-2)}
+.px-table th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;color:var(--color-text-muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--color-border)}
+.px-table td{padding:10px 14px;border-bottom:1px solid var(--color-divider);color:var(--color-text-primary)}
+.px-table tr:last-child td{border-bottom:none}
+.px-table td.px-num,.px-table th.px-num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.px-table--hover tbody tr{transition:background var(--duration-1) var(--ease-standard)}
+.px-table--hover tbody tr:hover{background:var(--color-surface)}
+.px-input{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary);background:var(--color-surface-elevated);border:1px solid var(--color-border-strong);border-radius:var(--radius-1);height:40px;padding:0 12px;box-sizing:border-box;width:100%;transition:border-color var(--duration-1) var(--ease-standard)}
+.px-input::placeholder{color:var(--color-text-muted)}
+.px-input:hover{border-color:var(--neutral-500)}
+.px-input:focus{outline:none;border-color:var(--color-brand-primary);box-shadow:0 0 0 1px var(--color-brand-primary)}
+.px-input--error{border-color:var(--color-danger)}
+.px-input:disabled{background:var(--color-surface-muted);color:var(--color-text-muted);cursor:not-allowed}
+.px-hdr{display:flex;align-items:center;gap:32px;height:64px;padding:0 32px;background:var(--color-surface-elevated);border-bottom:1px solid var(--color-border);box-sizing:border-box;font-family:var(--font-sans)}
+.px-hdr__nav{display:flex;gap:24px;align-items:center}
+.px-hdr__link{font-size:14px;font-weight:500;color:var(--color-text-secondary);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:color var(--duration-1) var(--ease-standard)}
+.px-hdr__link:hover{color:var(--color-text-primary);text-decoration:none}
+.px-hdr__link--active{color:var(--color-text-primary);border-bottom-color:var(--color-brand-primary)}
+@keyframes pxflow{to{stroke-dashoffset:-24}}
+

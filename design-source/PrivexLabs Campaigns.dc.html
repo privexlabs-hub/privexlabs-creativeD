@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/privexlabs-design-system-4b47b58b-8af4-4ddf-8a71-c0d8c30c1d62/styles.css">
+<script src="PrivexLabs/Source/px-motion.js"></script>
+<style>body{margin:0;background:#1a1f1c}*{box-sizing:border-box}a{color:#3FA98D}a:hover{color:#5CBFA5}</style>
+</helmet>
+<div style="padding:120px;display:flex;flex-direction:column;gap:140px;font-family:var(--font-sans);background:#1a1f1c;width:4600px;color:#E9EDE8">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="px-label" style="font-size:18px;color:#D8A945">PRIVEXLABS / CAMPAIGNS 2026 — FINISHED CREATIVE</span>
+    <h1 style="font-size:96px;line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0">Three campaigns. One idea each.</h1>
+    <p style="font-size:26px;line-height:1.5;color:#A9B4AD;max-width:1400px;margin:0">Every campaign ships as one system: concept, hero, square, portrait, story, LinkedIn and end card. Each format is composed for its platform, not cropped. Visuals are live loops, and the motion versions follow the cut scripts.</p>
+  </div>
+
+  <sc-for list="{{ camps }}" as="c" hint-placeholder-count="3">
+    <section id="{{ c.id }}" style="display:flex;flex-direction:column;gap:48px;padding-top:64px;border-top:1px solid #3A463F">
+      <div style="display:flex;gap:28px;align-items:baseline;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:24px;color:#D8A945;padding:6px 12px;border:1px solid #D8A945;border-radius:2px">{{ c.code }}</span>
+        <h2 style="margin:0;font-size:72px;letter-spacing:-.04em;font-weight:800">{{ c.name }}</h2>
+        <span style="font-family:var(--font-mono);font-size:20px;color:#A9B4AD">{{ c.pillar }}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+        <div style="width:1080px;display:flex;flex-direction:column;gap:32px;padding:56px;background:#141B17;border:1px solid #263029;border-radius:4px">
+          <span class="px-label" style="font-size:18px;color:#D8A945">CONCEPT</span>
+          <p style="margin:0;font-family:var(--font-serif);font-size:48px;line-height:1.18">{{ c.idea }}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;border-top:1px solid #263029;padding-top:28px">
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">WHAT IS IT ABOUT</span><span style="font-size:22px;line-height:1.4">{{ c.about }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">WHY CARE</span><span style="font-size:22px;line-height:1.4">{{ c.care }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">REMEMBER</span><span style="font-size:22px;line-height:1.4;color:#3FA98D;font-weight:600">{{ c.remember }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">DO NEXT</span><span style="font-size:22px;line-height:1.4">{{ c.cta }} → {{ c.url }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">METAPHOR / MODULE</span><span style="font-size:22px;line-height:1.4">{{ c.metaphor }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label" style="font-size:15px">SOUND</span><span style="font-size:22px;line-height:1.4">{{ c.sound }}</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #263029;padding-top:28px">
+            <span class="px-label" style="font-size:15px">CUT SCRIPT — 15s (SHORT) / 30s (LONG = 15s + BRAND FILM SCENES 03–04)</span>
+            <sc-for list="{{ c.cut }}" as="sh" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:120px 1fr;gap:20px;font-size:20px;line-height:1.4;padding:8px 0;border-bottom:1px solid #263029"><span style="font-family:var(--font-mono);color:#D8A945">{{ sh.t }}</span><span>{{ sh.d }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">HERO · 1920×1080 · WEB / YOUTUBE / PRESENTATION</span>
+          <div data-art="{{ c.code }}-HERO" data-theme="{{ c.dt }}" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};display:grid;grid-template-columns:900px 1fr">
+            <div style="position:relative;padding:104px;display:flex;flex-direction:column;gap:32px;z-index:1">
+              <span class="px-label" style="font-size:22px;color:{{ c.acc }}">{{ c.label }}</span>
+              <h3 style="margin:auto 0 0;font-size:140px;line-height:.9;letter-spacing:-.055em;font-weight:800">{{ c.h1 }}<br><span style="color:{{ c.pri }}">{{ c.h2 }}</span></h3>
+              <p style="margin:0;font-size:34px;line-height:1.4;color:{{ c.sec }};max-width:680px">{{ c.sub }}</p>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:12px"><span style="display:flex;flex:none;white-space:nowrap;align-items:center;gap:24px;height:84px;padding:0 36px;background:{{ c.btn }};color:{{ c.btnFg }};font-size:30px;font-weight:700;border-radius:2px">{{ c.cta }}<span style="font-family:var(--font-mono)">→</span></span><span style="font-family:var(--font-mono);font-size:20px;letter-spacing:.12em;color:{{ c.sec }}">{{ c.urlU }}</span></div>
+            </div>
+            <div style="position:relative;border-left:1px solid {{ c.bd }}"><canvas data-pm="{{ c.m }}" data-pt="{{ c.pt }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+              <span style="position:absolute;right:56px;bottom:48px;font-weight:800;font-size:34px;letter-spacing:-.02em">Privex<span style="color:{{ c.pri }}">Labs</span></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">LINKEDIN · 1200×627 · SPONSORED / LINK</span>
+          <div data-art="{{ c.code }}-LI" data-theme="{{ c.dt }}" style="position:relative;width:1200px;height:627px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};display:grid;grid-template-columns:1fr 480px">
+            <div style="padding:60px;display:flex;flex-direction:column;gap:18px">
+              <span class="px-label" style="font-size:16px;color:{{ c.acc }}">{{ c.label }}</span>
+              <h3 style="margin:auto 0 0;font-size:84px;line-height:.92;letter-spacing:-.05em;font-weight:800">{{ c.h1 }} <span style="color:{{ c.pri }}">{{ c.h2 }}</span></h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid {{ c.bd }}"><span style="font-weight:800;font-size:26px;letter-spacing:-.02em">Privex<span style="color:{{ c.pri }}">Labs</span></span><span style="font-family:var(--font-mono);font-size:16px;letter-spacing:.1em;color:{{ c.acc }}">{{ c.cta }} →</span></div>
+            </div>
+            <div style="position:relative;border-left:1px solid {{ c.bd }}"><canvas data-pm="{{ c.m }}" data-pt="{{ c.pt }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">SQUARE · 1080×1080 · FEED / X</span>
+          <div data-art="{{ c.code }}-SQ" data-theme="{{ c.dt }}" style="position:relative;width:1080px;height:1080px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};display:flex;flex-direction:column">
+            <div style="position:relative;height:560px;border-bottom:1px solid {{ c.bd }}"><canvas data-pm="{{ c.m }}" data-pt="{{ c.pt }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas><span class="px-label" style="position:absolute;left:80px;top:72px;font-size:20px;color:{{ c.acc }}">{{ c.label }}</span></div>
+            <div style="flex:1;padding:56px 80px 72px;display:flex;flex-direction:column;gap:20px">
+              <h3 style="margin:0;font-size:104px;line-height:.9;letter-spacing:-.055em;font-weight:800">{{ c.h1 }} <span style="color:{{ c.pri }}">{{ c.h2 }}</span></h3>
+              <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;font-size:30px;letter-spacing:-.02em">Privex<span style="color:{{ c.pri }}">Labs</span></span><span style="font-family:var(--font-mono);font-size:17px;letter-spacing:.1em;color:{{ c.sec }}">{{ c.urlU }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">PORTRAIT · 1080×1350 · IG / LINKEDIN</span>
+          <div data-art="{{ c.code }}-PT" data-theme="{{ c.dt }}" style="position:relative;width:1080px;height:1350px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};padding:96px;display:flex;flex-direction:column;gap:32px">
+            <span class="px-label" style="font-size:20px;color:{{ c.acc }}">{{ c.label }}</span>
+            <h3 style="margin:0;font-size:120px;line-height:.9;letter-spacing:-.055em;font-weight:800">{{ c.h1 }}<br><span style="color:{{ c.pri }}">{{ c.h2 }}</span></h3>
+            <div style="position:relative;flex:1;margin:0 -96px;border-top:1px solid {{ c.bd }};border-bottom:1px solid {{ c.bd }}"><canvas data-pm="{{ c.m }}" data-pt="{{ c.pt }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+            <p style="margin:0;font-size:32px;line-height:1.4;color:{{ c.sec }}">{{ c.sub }}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;font-size:30px;letter-spacing:-.02em">Privex<span style="color:{{ c.pri }}">Labs</span></span><span style="font-family:var(--font-mono);font-size:17px;letter-spacing:.1em;color:{{ c.acc }}">{{ c.cta }} →</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">STORY · 1080×1920 · STORIES / REELS / TIKTOK / SHORTS</span>
+          <div data-art="{{ c.code }}-ST" data-theme="{{ c.dt }}" style="position:relative;width:1080px;height:1920px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};padding:280px 96px 380px;display:flex;flex-direction:column;gap:36px">
+            <span class="px-label" style="font-size:22px;color:{{ c.acc }}">{{ c.label }}</span>
+            <h3 style="margin:0;font-size:136px;line-height:.9;letter-spacing:-.055em;font-weight:800">{{ c.h1 }}<br><span style="color:{{ c.pri }}">{{ c.h2 }}</span></h3>
+            <div style="position:relative;flex:1;margin:0 -96px"><canvas data-pm="{{ c.m }}" data-pt="{{ c.pt }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+            <p style="margin:0;font-size:36px;line-height:1.35;color:{{ c.sec }};max-width:820px">{{ c.sub }}</p>
+            <span style="display:flex;align-items:center;justify-content:space-between;height:108px;padding:0 40px;background:{{ c.btn }};color:{{ c.btnFg }};font-size:38px;font-weight:700;border-radius:2px">{{ c.cta }}<span style="font-family:var(--font-mono)">→</span></span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="px-label" style="font-size:18px">END CARD · 1080×1080 · CLOSES EVERY MOTION CUT</span>
+          <div data-art="{{ c.code }}-END" data-theme="{{ c.dt }}" style="position:relative;width:1080px;height:1080px;overflow:hidden;background:{{ c.bg }};color:{{ c.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px">
+            <svg width="22" height="22" style="position:absolute;left:60px;top:60px"><path d="M11 0v22M0 11h22" style="stroke:{{ c.bd }};stroke-width:1.5"></path></svg>
+            <svg width="22" height="22" style="position:absolute;right:60px;bottom:60px"><path d="M11 0v22M0 11h22" style="stroke:{{ c.bd }};stroke-width:1.5"></path></svg>
+            <div style="display:flex;align-items:center;gap:22px"><svg width="96" height="96" viewBox="0 0 48 48" fill="none"><rect x="3.5" y="3.5" width="41" height="41" rx="9" style="stroke:{{ c.pri }};stroke-width:3"></rect><path d="M18 35 V13 H31.5 V24 H22" style="stroke:{{ c.pri }};stroke-width:3"></path><rect x="19" y="21" width="6" height="6" style="fill:{{ c.acc }}"></rect></svg><span style="font-weight:800;font-size:64px;letter-spacing:-.02em">Privex<span style="color:{{ c.pri }}">Labs</span></span></div>
+            <p style="margin:0;font-size:48px;line-height:1.1;letter-spacing:-.03em;font-weight:700;text-align:center;max-width:820px">{{ c.remember }}</p>
+            <span style="display:flex;align-items:center;gap:28px;height:96px;padding:0 44px;background:{{ c.btn }};color:{{ c.btnFg }};font-size:34px;font-weight:700;border-radius:2px">{{ c.cta }}<span style="font-family:var(--font-mono)">→</span></span>
+            <span style="font-family:var(--font-mono);font-size:22px;letter-spacing:.16em;color:{{ c.acc }}">{{ c.urlU }}</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() { const w = () => window.PXMotion ? this.mountAll() : setTimeout(w, 60); w(); }
+  componentDidUpdate() { this.mountAll(); }
+  componentWillUnmount() { document.querySelectorAll('canvas[data-pm]').forEach(c => c.__px && c.__px.destroy()); }
+  mountAll() {
+    const PX = window.PXMotion; if (!PX) return; const live = this.props.motion ?? true;
+    document.querySelectorAll('canvas[data-pm]').forEach(cv => {
+      const id = cv.getAttribute('data-pm'), th = cv.getAttribute('data-pt'); if (!PX.modules[id]) return;
+      if (!cv.__px) cv.__px = PX.mount(cv, id, { theme: th, t: PX.modules[id].dur * .5, opts: { transparent: true } });
+      cv.__px.set('paused', !live); if (!live) cv.__px.seek(PX.modules[id].dur * .5);
+    });
+  }
+  renderVals() {
+    const T = {
+      dark: { dt: 'dark', bg: '#0C110F', fg: '#E9EDE8', sec: '#A9B4AD', pri: '#3FA98D', acc: '#D8A945', bd: '#263029', btn: '#0E5A4A', btnFg: '#F2F7F4', pt: 'dark' },
+      light: { dt: 'light', bg: '#EFF2EC', fg: '#141B18', sec: '#45524C', pri: '#0E5A4A', acc: '#8A6414', bd: '#CBD4CC', btn: '#0E5A4A', btnFg: '#F2F7F4', pt: 'light' },
+      viridian: { dt: 'dark', bg: '#0E5A4A', fg: '#F2F7F4', sec: '#DDEDE7', pri: '#AFD6C9', acc: '#E4C87E', bd: '#2F8A72', btn: '#F2F7F4', btnFg: '#0E5A4A', pt: 'viridian' }
+    };
+    const camps = [
+      { id: 'already-inside', code: 'CMP-01', name: 'Already inside', pillar: 'DATA → INTELLIGENCE · SOLUTIONS', t: 'dark', m: 'M11',
+        label: '01 / YOUR DATA', h1: 'Your data', h2: 'already knows.', sub: 'The intelligence you need is already in your data. We build the systems that put it to work.',
+        idea: 'Most organizations already own the raw material for useful AI. The work is turning it into a system.', about: 'Using proprietary data to build practical AI.', care: 'Value is sitting unused in records, documents and workflows.',
+        remember: 'The intelligence is already in your data.', cta: 'Find where AI creates value', url: 'privexlabs.com/assessment', metaphor: 'Data → intelligence (M11) · Complexity → clarity (M10)', sound: 'Scattered soft ticks resolve into one steady pulse.',
+        cut: [['0–2s', 'Scattered fragments, file labels flicker. SFX: soft ticks.'], ['2–5s', '“Your data already knows.” — mask rise.'], ['5–9s', 'Points condense into rising bars (M11); brass step line draws.'], ['9–12s', '“We build the systems that put it to work.”'], ['12–15s', 'End card: mark, CTA, URL. SFX: resolve tone.']] },
+      { id: 'inside-the-boundary', code: 'CMP-02', name: 'Inside the boundary', pillar: 'PRIVATE AI · INFRASTRUCTURE', t: 'light', m: 'M13',
+        label: '02 / PRIVATE AI', h1: 'AI that', h2: 'stays inside.', sub: 'Private AI deployed on your infrastructure — on-premise, private cloud or hybrid.',
+        idea: 'You should not have to give your data away to use AI. The boundary is the product.', about: 'Private, on-premise and hybrid AI deployment.', care: 'Sensitive data, regulation and dependence on external providers.',
+        remember: 'Use AI without giving your data away.', cta: 'Talk private AI', url: 'privexlabs.com/private-ai', metaphor: 'Inside the boundary (M13) · Boundary zoom transition (X03)', sound: 'Room tone drops when the boundary closes — quiet inside.',
+        cut: [['0–2s', 'Points drift outside; a boundary square draws.'], ['2–5s', '“AI that stays inside.”'], ['5–9s', 'Inside: data moves freely. Outside: nothing enters (M13).'], ['9–12s', '“On-premise. Private cloud. Hybrid.” — mono labels.'], ['12–15s', 'Boundary zoom (X03) into end card.']] },
+      { id: 'less-manual', code: 'CMP-03', name: 'Less manual', pillar: 'AUTOMATION · AI ENGINEERING', t: 'viridian', m: 'M12',
+        label: '03 / AUTOMATION', h1: 'Less manual.', h2: 'More capable.', sub: 'We turn repetitive workflows into intelligent systems that run inside your business.',
+        idea: 'Repetitive work goes in irregular and comes out ordered. People move to the work only people can do.', about: 'Intelligent workflow automation.', care: 'Hours lost to repetitive, error-prone manual processes.',
+        remember: 'Repetitive work should run itself.', cta: 'Map a workflow', url: 'privexlabs.com/automation', metaphor: 'Manual → automated (M12) · Signal cut transition (X02)', sound: 'Irregular clatter becomes a clean rhythmic pulse at 96 BPM.',
+        cut: [['0–2s', 'Irregular items pile in from the left. SFX: uneven clicks.'], ['2–5s', '“Less manual.” — hard signal cut (X02).'], ['5–9s', 'Items pass the workflow gate; exit in ordered lanes (M12).'], ['9–12s', '“More capable.” — rhythm settles.'], ['12–15s', 'End card on viridian.']] }
+    ];
+    return { camps: camps.map(c => ({ ...c, ...T[c.t], urlU: c.url.toUpperCase(), cut: c.cut.map(([t, d]) => ({ t, d })) })) };
+  }
+}
+</script>
+</body>
+</html>

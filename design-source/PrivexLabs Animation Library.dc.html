@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/privexlabs-design-system-4b47b58b-8af4-4ddf-8a71-c0d8c30c1d62/styles.css">
+<script src="_ds/privexlabs-design-system-4b47b58b-8af4-4ddf-8a71-c0d8c30c1d62/_ds_bundle.js"></script>
+<script src="PrivexLabs/Source/px-motion.js"></script>
+<script src="PrivexLabs/Source/webm-export.js"></script>
+<style>body{margin:0;background:#0C110F}*{box-sizing:border-box}a{color:var(--color-brand-primary)}a:hover{color:var(--color-brand-primary-hover)}button{font:inherit}</style>
+</helmet>
+<div data-theme="{{ uiTheme }}" style="min-height:100vh;background:var(--color-surface);color:var(--color-text-primary);font-family:var(--font-sans);transition:background 320ms,color 320ms">
+  <header style="position:sticky;top:0;z-index:10;background:var(--color-surface);border-bottom:1px solid var(--color-divider);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px clamp(16px,3vw,40px)">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <x-import component-from-global-scope="PrivexLabsDesignSystem_4b47b5.Wordmark" mark="{{ true }}" size="{{ 15 }}" hint-size="120px,22px"></x-import>
+      <span class="px-label" style="color:var(--color-brand-accent-ink)">MOTION / ANIMATION LIBRARY v1.0</span>
+    </div>
+    <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <div style="display:flex;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px">
+        <sc-for list="{{ themes }}" as="th" hint-placeholder-count="3">
+          <button onClick="{{ th.pick }}" style="border:0;cursor:pointer;min-height:32px;padding:0 10px;border-radius:1px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;background:{{ th.bg }};color:{{ th.fg }}">{{ th.label }}</button>
+        </sc-for>
+      </div>
+      <a href="PrivexLabs Creative Engine.dc.html" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em">CREATIVE ENGINE →</a>
+      <div style="display:flex;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px">
+        <sc-for list="{{ speeds }}" as="sp" hint-placeholder-count="3">
+          <button onClick="{{ sp.pick }}" style="border:0;cursor:pointer;min-height:32px;padding:0 10px;border-radius:1px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;background:{{ sp.bg }};color:{{ sp.fg }}">{{ sp.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px) 32px;max-width:1600px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-end">
+    <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:16px">
+      <span class="px-label" style="color:var(--color-brand-accent-ink)">02 / MOTION LANGUAGE — “SIGNAL”</span>
+      <h1 style="font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0">Everything moves the way a signal moves.</h1>
+    </div>
+    <p style="flex:1 1 320px;max-width:480px;font-size:16px;line-height:1.6;color:var(--color-text-secondary);margin:0">Orthogonal paths. Square nodes. Order arriving from noise. Every module below is one reusable function in <span style="font-family:var(--font-mono);font-size:14px;color:var(--color-text-primary)">px-motion.js</span>: seamless loops, three palettes, text and timing overrides, exportable to video and GIF.</p>
+  </section>
+
+  <section style="padding:0 clamp(16px,3vw,40px) 40px;max-width:1600px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+      <div style="flex:2.2 1 560px;min-width:0;position:relative;border:1px solid var(--color-border-strong);border-radius:4px;overflow:hidden;background:var(--color-surface-elevated)">
+        <canvas data-feature="1" style="display:block;width:100%;aspect-ratio:16/9"></canvas>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--color-border)">
+          <span class="px-label" style="color:var(--color-brand-primary)">{{ sel.id }} / {{ sel.cat }}</span>
+          <span class="px-label">LOOP {{ sel.dur }}s · EASE cubic-bezier(.2,0,0,1)</span>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <h2 style="font-size:clamp(26px,2.6vw,38px);letter-spacing:-.025em;margin:0;line-height:1.05">{{ sel.name }}</h2>
+        <sc-if value="{{ sel.idea }}" hint-placeholder-val="{{ true }}"><p style="font-family:var(--font-serif);font-size:20px;line-height:1.4;margin:0">{{ sel.idea }}</p></sc-if>
+        <p style="font-size:15px;line-height:1.6;color:var(--color-text-secondary);margin:0">{{ sel.use }}</p>
+        <sc-if value="{{ sel.hasText }}" hint-placeholder-val="{{ false }}">
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="px-label">TEXT OVERRIDE — NEW LINE = LINE BREAK</span>
+            <textarea value="{{ textVal }}" onChange="{{ onText }}" rows="3" style="width:100%;resize:vertical;padding:10px;font-family:var(--font-sans);font-size:15px;color:var(--color-text-primary);background:var(--color-surface);border:1px solid var(--color-border);border-radius:2px"></textarea>
+          </label>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:auto">
+          <span class="px-label">EMBED</span>
+          <pre style="margin:0;padding:12px;background:var(--color-surface-muted);border:1px solid var(--color-border);border-radius:2px;font-family:var(--font-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--color-text-primary)">{{ snippet }}</pre>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--color-border)">
+          <span class="px-label">EXPORT — {{ themeUpper }} · LOOP {{ sel.dur }}s</span>
+          <div style="display:flex;flex-wrap:wrap;gap:4px">
+            <sc-for list="{{ sizes }}" as="sz" hint-placeholder-count="4"><button onClick="{{ sz.pick }}" style="min-height:32px;padding:0 10px;border:1px solid {{ sz.bd }};background:{{ sz.bg }};color:{{ sz.fg }};border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10.5px">{{ sz.label }}</button></sc-for>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button onClick="{{ exportWebm }}" style="min-height:40px;padding:0 16px;border:0;background:#0E5A4A;color:#F2F7F4;border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em" style-hover="background:#0B4A3D">{{ webmLabel }}</button>
+            <button onClick="{{ exportPng }}" style="min-height:40px;padding:0 16px;border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em" style-hover="background:var(--color-surface-muted)">↓ PNG STILL</button>
+          </div>
+        </div>
+        <button onClick="{{ replay }}" style="align-self:flex-start;min-height:40px;padding:0 16px;border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em" style-hover="background:var(--color-surface-muted)">↺ REPLAY FROM 0</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:24px clamp(16px,3vw,40px) 16px;max-width:1600px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--color-divider)">
+    <span class="px-label" style="margin-right:8px">FILTER</span>
+    <sc-for list="{{ cats }}" as="ct" hint-placeholder-count="8">
+      <button onClick="{{ ct.pick }}" style="min-height:32px;padding:0 12px;border:1px solid {{ ct.bd }};background:{{ ct.bg }};color:{{ ct.fg }};border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">{{ ct.label }} · {{ ct.n }}</button>
+    </sc-for>
+  </section>
+
+  <section style="padding:8px clamp(16px,3vw,40px) 64px;max-width:1600px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+      <sc-for list="{{ mods }}" as="m" hint-placeholder-count="9">
+        <button onClick="{{ m.pick }}" style="display:{{ m.disp }};flex-direction:column;text-align:left;padding:0;border:1px solid {{ m.bd }};border-radius:4px;background:var(--color-surface-elevated);cursor:pointer;overflow:hidden;color:var(--color-text-primary)" style-hover="border-color:var(--color-brand-primary)">
+          <canvas data-m="{{ m.id }}" style="display:block;width:100%;aspect-ratio:16/9;pointer-events:none"></canvas>
+          <span style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-top:1px solid var(--color-border)">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span class="px-label" style="color:var(--color-brand-accent-ink)">{{ m.id }} / {{ m.cat }}</span><span class="px-label">{{ m.dur }}s</span></span>
+            <span style="font-size:17px;font-weight:600;letter-spacing:-.01em">{{ m.name }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(16px,3vw,40px) 80px;max-width:1600px;margin:0 auto;border-top:1px solid var(--color-divider);display:flex;flex-wrap:wrap;gap:32px 56px">
+    <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:12px"><span class="px-label" style="color:var(--color-brand-accent-ink)">TIMING TOKENS</span><h3 style="font-size:28px;letter-spacing:-.02em;margin:0;line-height:1.1">Three speeds for UI. Three for film.</h3></div>
+    <div style="flex:2 1 520px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--color-border)">
+      <sc-for list="{{ tokens }}" as="tk" hint-placeholder-count="8">
+        <div style="padding:14px 4px;border-bottom:1px solid var(--color-border);display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:var(--font-mono);font-size:13px;color:var(--color-brand-primary)">{{ tk.v }}</span>
+          <span style="font-size:15px;font-weight:600">{{ tk.n }}</span>
+          <span style="font-size:13px;color:var(--color-text-secondary)">{{ tk.d }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;,&quot;viridian&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'|'viridian'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: this.props.defaultTheme ?? 'dark', speed: 1, sel: 'M13', cat: 'All', mods: [], text: {} };
+  componentDidMount() {
+    const wait = () => { if (window.PXMotion) this.setState({ mods: window.PXMotion.list() }, () => this.mountAll()); else setTimeout(wait, 60); };
+    wait();
+  }
+  componentDidUpdate() { this.mountAll(); }
+  componentWillUnmount() { document.querySelectorAll('canvas').forEach(c => c.__px && c.__px.destroy()); }
+  mountAll() {
+    const PX = window.PXMotion; if (!PX) return; const s = this.state;
+    document.querySelectorAll('canvas[data-m]').forEach(cv => {
+      const id = cv.getAttribute('data-m');
+      if (cv.__px && cv.__pxId === id) { cv.__px.set('theme', s.theme); cv.__px.set('speed', s.speed); return; }
+      cv.__px && cv.__px.destroy(); cv.__pxId = id; cv.__px = PX.mount(cv, id, { theme: s.theme, speed: s.speed, t: Math.random() * 3 });
+    });
+    const f = document.querySelector('canvas[data-feature]');
+    if (f) { if (!f.__px) { f.__px = PX.mount(f, s.sel, { theme: s.theme, speed: s.speed }); f.__px.__id = s.sel; } this.feat = f.__px;
+      if (this.feat.__id !== s.sel) { this.feat.set('id', s.sel); this.feat.__id = s.sel; }
+      this.feat.set('theme', s.theme); this.feat.set('speed', s.speed); this.feat.set('opts', s.text[s.sel] ? { text: s.text[s.sel] } : {}); }
+  }
+  renderVals() {
+    const s = this.state, P = 'var(--color-brand-primary)', T = 'var(--color-text-primary)', SF = 'var(--color-surface)', TR = 'transparent', M = 'var(--color-text-muted)';
+    const mods = s.mods;
+    const sel = mods.find(m => m.id === s.sel) || { id: 'M13', name: 'Inside the boundary', cat: 'Metaphor / Privacy & control', dur: 8, use: '', idea: '' };
+    const catOf = m => m.cat.split(' / ')[0];
+    const cats = ['All', ...Array.from(new Set(mods.map(catOf)))];
+    const defaults = { T01: 'Your data.\nYour AI.\nYour infrastructure.', T02: 'Build intelligence into your business.', T03: 'Where can AI create value in your organization?', T04: '01 / PRIVATE AI', C01: 'Start a conversation' };
+    const hasText = !!defaults[sel.id];
+    const cur = s.text[sel.id] ?? defaults[sel.id] ?? '';
+    const tag = n => '<' + n;
+    return {
+      uiTheme: s.theme === 'light' ? 'light' : 'dark',
+      themes: [['dark', 'DARK'], ['light', 'LIGHT'], ['viridian', 'VIRIDIAN']].map(([k, label]) => ({ label, bg: s.theme === k ? T : TR, fg: s.theme === k ? SF : M, pick: () => this.setState({ theme: k }) })),
+      speeds: [[.5, '0.5×'], [1, '1×'], [2, '2×']].map(([k, label]) => ({ label, bg: s.speed === k ? T : TR, fg: s.speed === k ? SF : M, pick: () => this.setState({ speed: k }) })),
+      sel: { ...sel, hasText, idea: sel.idea || '' },
+      textVal: cur,
+      onText: e => { const v = e.target.value; this.setState(st => ({ text: { ...st.text, [sel.id]: v } })); },
+      snippet: tag('canvas') + ' id="px"></canvas>\n' + tag('script') + ' src="px-motion.js"></' + 'script>\n\nPXMotion.mount(px, \'' + sel.id + '\', {\n  theme: \'' + s.theme + '\'' + (hasText ? ',\n  opts: { text: ' + JSON.stringify(cur) + ' }' : '') + '\n});',
+      replay: () => this.feat && this.feat.restart(),
+      themeUpper: s.theme.toUpperCase(),
+      sizes: [['1920×1080', 1920, 1080], ['1080×1080', 1080, 1080], ['1080×1350', 1080, 1350], ['1080×1920', 1080, 1920]].map(([label, w, h]) => { const on = (s.size || '1920×1080') === label; return { label, bg: on ? T : TR, fg: on ? SF : T, bd: on ? T : 'var(--color-border)', pick: () => this.setState({ size: label, sw: w, sh: h }) }; }),
+      webmLabel: s.busy ? 'ENCODING… ' + s.busy : '↓ WEBM LOOP',
+      exportWebm: async () => {
+        if (s.busy || !window.PXWebM) return; const w = s.sw || 1920, h = s.sh || 1080, id = sel.id, opts = s.text[id] ? { text: s.text[id] } : {};
+        this.setState({ busy: '0%' }); const iv = setInterval(() => this.setState(st => ({ busy: st.busy ? (Math.min(95, parseInt(st.busy) + 5) + '%') : st.busy })), 700);
+        try { const b = await window.PXWebM(window.PXMotion, id, w, h, s.theme, opts, { fps: 30, codec: 'vp09.00.10.08' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `PrivexLabs_Anim_${id}_${sel.name.replace(/[^A-Za-z0-9]+/g, '')}_${s.theme}_${w}x${h}.webm`; a.click(); }
+        catch (e) { console.warn(e); } clearInterval(iv); this.setState({ busy: null });
+      },
+      exportPng: () => { const w = s.sw || 1920, h = s.sh || 1080, id = sel.id, c = document.createElement('canvas'); c.width = w; c.height = h;
+        window.PXMotion.render(c.getContext('2d'), id, this.feat ? this.feat.t : sel.dur * .5, w, h, s.theme, s.text[id] ? { text: s.text[id] } : {});
+        c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `PrivexLabs_Still_${id}_${s.theme}_${w}x${h}.png`; a.click(); }); },
+      cats: cats.map(c => ({ label: c, n: c === 'All' ? mods.length : mods.filter(m => catOf(m) === c).length, bg: s.cat === c ? T : TR, fg: s.cat === c ? SF : T, bd: s.cat === c ? T : 'var(--color-border)', pick: () => this.setState({ cat: c }) })),
+      mods: mods.map(m => ({ ...m, disp: s.cat === 'All' || catOf(m) === s.cat ? 'flex' : 'none', bd: m.id === s.sel ? P : 'var(--color-border)', pick: () => { this.setState({ sel: m.id }); window.scrollTo({ top: 0, behavior: 'smooth' }); } })),
+      tokens: [
+        ['120ms', 'State', 'Hover, press, toggles'], ['200ms', 'Reveal', 'Labels, small entrances'], ['320ms', 'Structural', 'Panels, layout changes'],
+        ['600–900ms', 'Film · enter', 'Headline rises, element settles'], ['1.2–1.4s', 'Film · transition', 'Grid wipe, signal cut, boundary zoom'],
+        ['2–3s', 'Film · hold', 'Minimum on-screen time for any line of copy'], ['70 / 140ms', 'Stagger', 'Words / lines'], ['cubic-bezier(.2,0,0,1)', 'Standard ease', 'All entrances. In-out (.65,0,.35,1) for morphs']
+      ].map(([v, n, d]) => ({ v, n, d }))
+    };
+  }
+}
+</script>
+</body>
+</html>

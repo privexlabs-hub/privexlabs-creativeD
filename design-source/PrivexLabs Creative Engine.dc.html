@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/privexlabs-design-system-4b47b58b-8af4-4ddf-8a71-c0d8c30c1d62/styles.css">
+<script src="PrivexLabs/Source/px-motion.js"></script>
+<script src="PrivexLabs/Documentation/manifest-data.js"></script>
+<script src="PrivexLabs/Source/px-templates.js"></script>
+<script src="PrivexLabs/Source/webm-export.js"></script>
+<script src="PrivexLabs/Source/px-export.js"></script>
+<style>html{scroll-behavior:smooth}body{margin:0;background:#0C110F}*{box-sizing:border-box}a{color:var(--color-brand-primary)}a:hover{color:var(--color-brand-primary-hover)}button{font:inherit}</style>
+</helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;background:var(--color-surface);color:var(--color-text-primary);font-family:var(--font-sans);transition:background 320ms,color 320ms">
+  <header style="position:sticky;top:0;z-index:20;background:var(--color-surface);border-bottom:1px solid var(--color-divider);display:flex;align-items:center;gap:16px;padding:12px clamp(16px,3vw,40px)">
+    <span style="display:flex;align-items:center;gap:10px;flex:none"><svg width="26" height="26" viewBox="0 0 48 48" fill="none"><rect x="3.5" y="3.5" width="41" height="41" rx="9" style="stroke:var(--color-brand-primary);stroke-width:3"></rect><path d="M18 35 V13 H31.5 V24 H22" style="stroke:var(--color-brand-primary);stroke-width:3"></path><rect x="19" y="21" width="6" height="6" style="fill:var(--color-brand-accent)"></rect></svg><span style="font-weight:800;font-size:17px;letter-spacing:-.02em">Privex<span style="color:var(--color-brand-primary)">Labs</span></span></span>
+    <nav style="flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none">
+      <sc-for list="{{ toc }}" as="n" hint-placeholder-count="11"><a href="{{ n.href }}" style="flex:none;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--color-text-secondary);text-decoration:none;padding:8px 8px;border-radius:2px" style-hover="background:var(--color-surface-muted);color:var(--color-text-primary)">{{ n.k }} {{ n.l }}</a></sc-for>
+    </nav>
+    <button onClick="{{ toggle }}" style="flex:none;min-height:34px;padding:0 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em">{{ themeLabel }}</button>
+  </header>
+
+  <section style="position:relative;overflow:hidden;border-bottom:1px solid var(--color-divider)">
+    <canvas data-gm="M01" style="position:absolute;inset:0;width:100%;height:100%;opacity:.8"></canvas>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(72px,11vw,160px) clamp(20px,4vw,56px) clamp(48px,6vw,88px);display:flex;flex-direction:column;gap:28px">
+      <span class="px-label" style="color:var(--color-brand-accent-ink)">PRIVEXLABS / CREATIVE ENGINE v1.0 — CREATIVE, MOTION &amp; PRODUCTION SYSTEM</span>
+      <h1 style="margin:0;font-size:clamp(48px,8.4vw,132px);line-height:.9;letter-spacing:-.05em;font-weight:800;max-width:12em">One system. Every asset looks like us.</h1>
+      <p style="margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--color-text-secondary);max-width:720px">The rules, libraries, templates, campaigns and workflow for making PrivexLabs ads, social posts, videos and presentations, whenever they're made and whoever makes them.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:1px;background:var(--color-border);border:1px solid var(--color-border);margin-top:12px">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
+          <a href="{{ t.href }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--color-surface-elevated);color:var(--color-text-primary);text-decoration:none;min-height:150px;transition:background 200ms" style-hover="background:var(--color-surface-muted);text-decoration:none">
+            <span class="px-label" style="color:var(--color-brand-accent-ink)">{{ t.k }}</span>
+            <span style="font-size:21px;font-weight:700;letter-spacing:-.015em">{{ t.n }}</span>
+            <span style="font-size:14px;line-height:1.5;color:var(--color-text-secondary);margin-top:auto">{{ t.d }} →</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" style="border-bottom:1px solid var(--color-divider);scroll-margin-top:60px">
+    <div style="max-width:1600px;margin:0 auto;padding:clamp(48px,6vw,88px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end;justify-content:space-between">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+          <span class="px-label" style="color:var(--color-brand-accent-ink)">00 / TEMPLATE STUDIO — EDIT · PREVIEW · DOWNLOAD</span>
+          <h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Make an asset in three steps.</h2>
+        </div>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px">
+          <li style="display:flex;gap:10px;align-items:baseline;font-size:15px"><span class="px-label" style="color:var(--color-brand-primary)">01</span>Pick a template or campaign</li>
+          <li style="display:flex;gap:10px;align-items:baseline;font-size:15px"><span class="px-label" style="color:var(--color-brand-primary)">02</span>Edit the text on the left</li>
+          <li style="display:flex;gap:10px;align-items:baseline;font-size:15px"><span class="px-label" style="color:var(--color-brand-primary)">03</span>Download PNG or animated WebM</li>
+        </ol>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+        <div style="flex:1 1 340px;max-width:540px;min-width:0;display:flex;flex-direction:column;gap:22px">
+          <sc-for list="{{ stGroups }}" as="g" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span class="px-label">{{ g.name }}</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6"><button onClick="{{ it.pick }}" style="min-height:36px;padding:0 12px;border:1px solid {{ it.bd }};background:{{ it.bg }};color:{{ it.fg }};border-radius:2px;cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;opacity:.75">{{ it.code }}</span>{{ it.name }}</button></sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span class="px-label">FILL WITH A CAMPAIGN</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ stCamps }}" as="cp" hint-placeholder-count="3"><button onClick="{{ cp.pick }}" style="min-height:36px;padding:0 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-size:13.5px;display:flex;align-items:center;gap:8px" style-hover="border-color:var(--color-brand-primary)"><span style="width:10px;height:10px;background:{{ cp.sw }};border:1px solid var(--color-border-strong)"></span>{{ cp.name }}</button></sc-for></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:20px">
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="px-label">THEME</span>
+              <div style="display:flex;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px"><sc-for list="{{ stThemes }}" as="th" hint-placeholder-count="3"><button onClick="{{ th.pick }}" style="border:0;cursor:pointer;min-height:32px;padding:0 10px;border-radius:1px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;background:{{ th.bg }};color:{{ th.fg }}">{{ th.label }}</button></sc-for></div></div>
+            <label style="display:flex;flex-direction:column;gap:8px;flex:1 1 200px"><span class="px-label">VISUAL (MOTION MODULE)</span>
+              <select value="{{ stVis }}" onChange="{{ onVis }}" style="min-height:38px;padding:0 10px;border:1px solid var(--color-border);background:var(--color-surface-elevated);color:var(--color-text-primary);border-radius:2px;font-size:14px"><sc-for list="{{ visOpts }}" as="vo" hint-placeholder-count="12"><option value="{{ vo.id }}">{{ vo.label }}</option></sc-for></select></label>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;padding-top:18px;border-top:1px solid var(--color-divider)">
+            <span style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="px-label">TEXT</span><span class="px-label" style="color:var(--color-text-muted)">*WORD* = HIGHLIGHT · NEW LINE = BREAK</span></span>
+            <sc-for list="{{ stFields }}" as="fd" hint-placeholder-count="5">
+              <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:var(--color-text-secondary)">{{ fd.label }}</span>
+                <textarea value="{{ fd.val }}" onChange="{{ fd.onChange }}" rows="{{ fd.rows }}" style="width:100%;resize:vertical;padding:9px 10px;font-family:var(--font-sans);font-size:14.5px;line-height:1.45;color:var(--color-text-primary);background:var(--color-surface-elevated);border:1px solid var(--color-border);border-radius:2px" style-focus="border-color:var(--color-brand-primary);outline:2px solid var(--color-focus);outline-offset:1px"></textarea></label>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1.6 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px;position:sticky;top:72px">
+          <div style="background:var(--color-surface-muted);border:1px solid var(--color-border);border-radius:4px;padding:clamp(12px,2vw,24px);display:flex;justify-content:center;align-items:center;min-height:320px">
+            <canvas data-studio="1" width="{{ stW }}" height="{{ stH }}" style="display:block;max-width:100%;max-height:68vh;width:auto;height:auto;box-shadow:0 0 0 1px var(--color-border-strong)"></canvas>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span class="px-label" style="color:var(--color-brand-primary)">{{ stCode }} · {{ stName }}</span><span class="px-label">{{ stW }}×{{ stH }} · {{ stPlatform }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:14px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface-elevated)">
+            <div style="display:flex;flex-direction:column;gap:6px"><span class="px-label">FILE FORMAT</span>
+              <div style="display:flex;flex-wrap:wrap;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px"><sc-for list="{{ fmts }}" as="fm" hint-placeholder-count="5"><button onClick="{{ fm.pick }}" style="border:0;cursor:pointer;min-height:32px;padding:0 10px;border-radius:1px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;background:{{ fm.bg }};color:{{ fm.fg }}">{{ fm.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span class="px-label">RESOLUTION</span>
+              <div style="display:flex;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px"><sc-for list="{{ scales }}" as="sc" hint-placeholder-count="3"><button onClick="{{ sc.pick }}" style="border:0;cursor:pointer;min-height:32px;padding:0 10px;border-radius:1px;font-family:var(--font-mono);font-size:10.5px;background:{{ sc.bg }};color:{{ sc.fg }}">{{ sc.label }}</button></sc-for></div></div>
+            <button onClick="{{ doExport }}" style="margin-left:auto;min-height:44px;padding:0 20px;border:0;background:#0E5A4A;color:#F2F7F4;border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em" style-hover="background:#0B4A3D">{{ exportLabel }}</button>
+            <span style="flex-basis:100%;font-size:12.5px;line-height:1.5;color:var(--color-text-muted)">{{ fmtHint }}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button onClick="{{ toggleMotion }}" style="min-height:44px;padding:0 14px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em">{{ motionLabel }}</button>
+            <button onClick="{{ resetTpl }}" style="min-height:44px;padding:0 14px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em">↺ RESET TEXT</button>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:1.55;color:var(--color-text-muted)">Your edits save automatically in this browser. Every template and campaign format here works the same way, and so does the brand film: open PrivexLabs Brand Story and edit its headlines in the Tweaks panel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="standard" style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:40px 64px;scroll-margin-top:60px">
+    <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px"><span class="px-label" style="color:var(--color-brand-accent-ink)">01 / QUALITY STANDARD</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Recognition, clarity, beauty, consistency, usefulness.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">Quality over quantity. Every asset answers five questions before design starts. If the fifth is vague, stop.</p></div>
+    <ol style="flex:1.4 1 460px;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--color-divider)">
+      <sc-for list="{{ questions }}" as="q" hint-placeholder-count="5">
+        <li style="display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--color-divider)"><span class="px-label" style="color:var(--color-brand-accent-ink);padding-top:6px">{{ q.k }}</span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:clamp(19px,1.8vw,24px);font-weight:{{ q.w }};color:{{ q.c }};letter-spacing:-.01em">{{ q.q }}</span><span style="font-size:15px;color:var(--color-text-secondary);line-height:1.5">{{ q.d }}</span></span></li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <section id="motion" style="border-top:1px solid var(--color-divider);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:14px;max-width:760px"><span class="px-label" style="color:var(--color-brand-accent-ink)">02 / MOTION LANGUAGE — “SIGNAL”</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Five behaviours. Nothing else moves.</h2></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="px-label">DOWNLOAD SIZE · {{ themeUpperG }} THEME</span><div style="display:flex;flex-wrap:wrap;border:1px solid var(--color-border);border-radius:2px;padding:2px;gap:2px"><sc-for list="{{ modSizes }}" as="ms" hint-placeholder-count="4"><button onClick="{{ ms.pick }}" style="border:0;cursor:pointer;min-height:30px;padding:0 9px;border-radius:1px;font-family:var(--font-mono);font-size:10px;background:{{ ms.bg }};color:{{ ms.fg }}">{{ ms.label }}</button></sc-for></div><span style="font-size:12px;color:var(--color-text-muted)">{{ modStatus }}</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px">
+        <sc-for list="{{ behaviours }}" as="b" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;border:1px solid var(--color-border);border-radius:4px;overflow:hidden;background:var(--color-surface-elevated)">
+            <canvas data-gm="{{ b.m }}" style="display:block;width:100%;aspect-ratio:4/3"></canvas>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--color-border)"><span class="px-label" style="color:var(--color-brand-accent-ink)">{{ b.k }} / {{ b.m }}</span><span style="font-size:19px;font-weight:700">{{ b.n }}</span><span style="font-size:14px;line-height:1.5;color:var(--color-text-secondary)">{{ b.d }}</span>
+              <div style="display:flex;gap:4px;margin-top:8px"><sc-for list="{{ b.dl }}" as="d" hint-placeholder-count="3"><button onClick="{{ d.go }}" style="flex:1;min-height:32px;padding:0 6px;border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em" style-hover="background:var(--color-surface-muted)">{{ d.label }}</button></sc-for></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px">
+        <sc-for list="{{ motionRules }}" as="r" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid var(--color-divider)"><span class="px-label">{{ r.t }}</span><span style="font-size:15.5px;line-height:1.55">{{ r.d }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="visual" style="border-top:1px solid var(--color-divider);background:var(--color-surface-elevated);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:14px"><span class="px-label" style="color:var(--color-brand-accent-ink)">03 / VISUAL LANGUAGE</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Mineral &amp; Signal, extended to marketing.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">The design system stays the source of truth. Marketing adds two things: a display scale above 56px, and motion beyond UI timing.</p></div>
+      <div style="flex:2 1 560px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 36px">
+        <sc-for list="{{ visual }}" as="v" hint-placeholder-count="12">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid var(--color-border)"><span style="font-size:17px;font-weight:700">{{ v.t }}</span><span style="font-size:14.5px;line-height:1.55;color:var(--color-text-secondary)">{{ v.d }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="metaphors" style="border-top:1px solid var(--color-divider);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent-ink)">04 / VISUAL METAPHOR LIBRARY</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Show what we do. Never robots, brains or neon.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">Choose by message, not by look. Each metaphor is a live module that works as a loop, a post visual, an ad or a film scene.</p></div>
+      <div style="display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--color-divider)">
+        <sc-for list="{{ metaphors }}" as="m" hint-placeholder-count="8">
+          <div style="display:flex;flex-wrap:wrap;gap:24px 40px;padding:28px 0;border-top:1px solid var(--color-divider);align-items:center">
+            <div style="flex:1 1 320px;max-width:460px;border:1px solid var(--color-border);border-radius:4px;overflow:hidden"><canvas data-gm="{{ m.id }}" style="display:block;width:100%;aspect-ratio:16/9"></canvas></div>
+            <div style="flex:1.4 1 360px;display:flex;flex-direction:column;gap:10px">
+              <span class="px-label" style="color:var(--color-brand-accent-ink)">{{ m.id }} / {{ m.topic }}</span>
+              <span style="font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em">{{ m.name }}</span>
+              <span style="font-family:var(--font-serif);font-size:19px;line-height:1.4">{{ m.idea }}</span>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 28px;margin-top:6px">
+                <span style="display:flex;flex-direction:column;gap:3px"><span class="px-label">USE FOR</span><span style="font-size:14.5px;line-height:1.5">{{ m.use }}</span></span>
+                <span style="display:flex;flex-direction:column;gap:3px"><span class="px-label">HEADLINE STARTERS</span><span style="font-size:14.5px;line-height:1.5">{{ m.lines }}</span></span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{ m.dl }}" as="d" hint-placeholder-count="3"><button onClick="{{ d.go }}" style="min-height:34px;padding:0 12px;border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text-primary);border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em" style-hover="background:var(--color-surface-muted)">{{ d.label }}</button></sc-for></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" data-theme="dark" style="background:var(--color-foundation);color:var(--color-text-primary);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:44px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent)">05 / BRAND STORY</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Three concepts. We produced “Inside”.</h2></div><a href="PrivexLabs Brand Story.dc.html" style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--color-brand-primary)">WATCH FILM 01 →</a></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px">
+        <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid {{ c.bd }};border-radius:4px;background:var(--color-surface-elevated)">
+            <span style="display:flex;justify-content:space-between"><span class="px-label" style="color:var(--color-brand-accent)">CONCEPT {{ c.k }}</span><span class="px-label" style="color:{{ c.sc }}">{{ c.status }}</span></span>
+            <span style="font-size:26px;font-weight:800;letter-spacing:-.02em">{{ c.n }}</span>
+            <span style="font-family:var(--font-serif);font-size:18px;line-height:1.45">{{ c.log }}</span>
+            <span style="font-size:14px;line-height:1.55;color:var(--color-text-secondary);margin-top:auto">{{ c.why }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--color-border)">
+        <div style="display:grid;grid-template-columns:minmax(0,90px) minmax(0,150px) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0" class="px-label"><span>TIME</span><span>BEAT</span><span>PICTURE (MUTED-FIRST)</span><span>SOUND</span></div>
+        <sc-for list="{{ beats }}" as="bt" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:minmax(0,90px) minmax(0,150px) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--color-border);font-size:14.5px;line-height:1.5"><span style="font-family:var(--font-mono);color:var(--color-brand-accent)">{{ bt.t }}</span><span style="font-weight:700">{{ bt.b }}</span><span>{{ bt.p }}</span><span style="color:var(--color-text-secondary)">{{ bt.s }}</span></div>
+        </sc-for>
+      </div>
+      <p style="margin:0;font-family:var(--font-serif);font-size:clamp(22px,2.4vw,32px);line-height:1.3;max-width:900px">What the audience remembers: <span style="color:var(--color-brand-primary)">the boundary becomes the logo.</span> Your data, your AI and your infrastructure sit inside it.</p>
+    </div>
+  </section>
+
+  <section id="sound" style="border-top:1px solid var(--color-divider);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px"><span class="px-label" style="color:var(--color-brand-accent-ink)">06 / SOUND</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Quiet, precise, synthetic, never sci-fi.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">Everything must work muted; sound adds texture, never information. Sine and filtered-noise sources only. No risers, booms, glitches or voice-of-AI effects. Mix social to −14 LUFS, film to −16 LUFS, and SFX 6 dB under any music.</p></div>
+      <div style="flex:1.6 1 480px;display:flex;flex-direction:column;border-bottom:1px solid var(--color-divider)">
+        <sc-for list="{{ sounds }}" as="s" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-top:1px solid var(--color-divider);font-size:14.5px;line-height:1.5"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700">{{ s.n }}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-muted);word-break:break-all">{{ s.f }}</span></span><span style="color:var(--color-text-secondary)">{{ s.d }}</span><span>{{ s.u }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms" style="border-top:1px solid var(--color-divider);background:var(--color-surface-elevated);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent-ink)">07 / PLATFORM SPECS</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Recompose for every format. Never crop.</h2></div>
+      <div style="overflow-x:auto;border-top:1px solid var(--color-border)">
+        <div style="min-width:880px;display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:1.1fr 1fr .9fr 1.2fr .8fr 1.6fr;gap:14px;padding:10px 0" class="px-label"><span>PLATFORM</span><span>FORMAT</span><span>SIZE</span><span>SAFE ZONE</span><span>LENGTH</span><span>COMPOSITION</span></div>
+          <sc-for list="{{ platforms }}" as="p" hint-placeholder-count="10">
+            <div style="display:grid;grid-template-columns:1.1fr 1fr .9fr 1.2fr .8fr 1.6fr;gap:14px;padding:12px 0;border-top:1px solid var(--color-border);font-size:14px;line-height:1.45"><span style="font-weight:700">{{ p.n }}</span><span>{{ p.f }}</span><span style="font-family:var(--font-mono);font-size:12.5px">{{ p.s }}</span><span style="color:var(--color-text-secondary)">{{ p.z }}</span><span style="font-family:var(--font-mono);font-size:12.5px">{{ p.l }}</span><span style="color:var(--color-text-secondary)">{{ p.c }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" style="border-top:1px solid var(--color-divider);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent-ink)">08 / USAGE GUIDE</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">How to make the next asset.</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px">
+        <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface-elevated)">
+            <span class="px-label" style="color:var(--color-brand-accent-ink)">HOW TO / {{ r.k }}</span>
+            <span style="font-size:22px;font-weight:700;letter-spacing:-.015em">{{ r.n }}</span>
+            <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ r.s }}" as="st" hint-placeholder-count="5"><li style="display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14.5px;line-height:1.5"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-muted);padding-top:3px">{{ st.i }}</span><span>{{ st.t }}</span></li></sc-for>
+            </ol>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:32px 64px;padding-top:24px;border-top:1px solid var(--color-divider)">
+        <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px"><span class="px-label" style="color:var(--color-brand-primary)">ALWAYS</span>
+          <sc-for list="{{ dos }}" as="d" hint-placeholder-count="6"><span style="display:flex;gap:12px;font-size:15px;line-height:1.5"><span style="width:8px;height:8px;background:var(--color-brand-primary);flex:none;margin-top:7px"></span>{{ d }}</span></sc-for></div>
+        <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px"><span class="px-label" style="color:var(--color-danger)">NEVER</span>
+          <sc-for list="{{ donts }}" as="d" hint-placeholder-count="8"><span style="display:flex;gap:12px;font-size:15px;line-height:1.5"><span style="width:8px;height:8px;border:1.5px solid var(--color-danger);flex:none;margin-top:7px"></span>{{ d }}</span></sc-for></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="production" data-theme="dark" style="background:var(--color-foundation);color:var(--color-text-primary);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent)">09 / CONTENT PRODUCTION SYSTEM</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Idea to publish in twelve stations.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">Each station has one output and one starting point, so no piece starts from zero.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1px;background:var(--color-border);border:1px solid var(--color-border)">
+        <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="12">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--color-foundation)">
+            <span style="display:flex;justify-content:space-between"><span class="px-label" style="color:var(--color-brand-accent)">{{ p.k }}</span><span style="width:8px;height:8px;background:{{ p.c }}"></span></span>
+            <span style="font-size:19px;font-weight:700">{{ p.n }}</span>
+            <span style="font-size:14px;line-height:1.5;color:var(--color-text-secondary)">{{ p.o }}</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--color-brand-primary);margin-top:auto">{{ p.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px">
+        <sc-for list="{{ frameworks }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface-elevated)">
+            <span class="px-label" style="color:var(--color-brand-accent)">FRAMEWORK / {{ f.k }}</span>
+            <span style="font-size:22px;font-weight:700">{{ f.n }}</span>
+            <sc-for list="{{ f.rows }}" as="fr" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(0,120px) 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--color-border);font-size:14px;line-height:1.5"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--color-text-secondary)">{{ fr.a }}</span><span>{{ fr.b }}</span></div></sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifest" style="scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><span class="px-label" style="color:var(--color-brand-accent-ink)">10 / ASSET MANIFEST</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Everything in the library.</h2></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ groups }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.pick }}" style="min-height:32px;padding:0 12px;border:1px solid {{ g.bd }};background:{{ g.bg }};color:{{ g.fg }};border-radius:2px;cursor:pointer;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em">{{ g.l }}</button></sc-for></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px">
+        <sc-for list="{{ manifest }}" as="a" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface-elevated)">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span class="px-label" style="color:var(--color-brand-accent-ink)">{{ a.group }} / {{ a.campaign }}</span><span class="px-label" style="color:{{ a.ec }}">{{ a.editable }}</span></span>
+            <span style="font-size:19px;font-weight:700;letter-spacing:-.01em">{{ a.name }}</span>
+            <span style="font-size:14px;line-height:1.5;color:var(--color-text-secondary)">{{ a.purpose }}</span>
+            <div style="display:grid;grid-template-columns:minmax(0,96px) 1fr;gap:4px 12px;font-size:13px;line-height:1.45;padding-top:10px;border-top:1px solid var(--color-divider)">
+              <span class="px-label">PLATFORM</span><span>{{ a.platform }}</span>
+              <span class="px-label">FORMAT</span><span>{{ a.format }}</span>
+              <span class="px-label">SIZE</span><span style="font-family:var(--font-mono);font-size:12px">{{ a.dims }}</span>
+              <span class="px-label">DURATION</span><span>{{ a.duration }}</span>
+              <span class="px-label">USE</span><span>{{ a.use }}</span>
+              <span class="px-label">CTA</span><span>{{ a.cta }}</span>
+              <span class="px-label">SOURCE</span><span style="font-family:var(--font-mono);font-size:11.5px;word-break:break-word">{{ a.source }}</span>
+              <span class="px-label">EXPORTS</span><span style="font-family:var(--font-mono);font-size:11.5px;word-break:break-word">{{ a.exports }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="files" style="border-top:1px solid var(--color-divider);background:var(--color-surface-elevated);scroll-margin-top:60px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px"><span class="px-label" style="color:var(--color-brand-accent-ink)">11 / FILES &amp; NAMING</span><h2 style="margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.035em">Find anything in two clicks.</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--color-text-secondary)">PrivexLabs_[Area]_[Subject]_[Variant]_[Size].[ext]. Content IDs: PXC-YYYY-NNN. Campaigns: CMP-NN. Templates: TPL-NN. Motion modules: M/L/T/S/X/C + number.</p></div>
+      <pre style="flex:1.4 1 420px;margin:0;padding:20px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:4px;font-family:var(--font-mono);font-size:12.5px;line-height:1.75;overflow-x:auto;color:var(--color-text-primary)">{{ tree }}</pre>
+    </div>
+  </section>
+  <footer style="border-top:1px solid var(--color-divider);padding:28px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span class="px-label">PRIVEXLABS CREATIVE ENGINE v1.0 · SEPTEMBER 2026</span><span class="px-label">YOUR DATA. YOUR AI. YOUR INFRASTRUCTURE.</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: this.props.defaultTheme ?? 'dark', group: 'All', man: [], ready: false, st: { tpl: 'statistic', theme: 'dark', vis: {}, fields: {}, motion: true }, busy: null };
+  componentDidMount() {
+    try { const s = JSON.parse(localStorage.getItem('pxl-studio-v1') || 'null'); if (s && s.tpl) this.state.st = { ...this.state.st, ...s }; } catch (e) {}
+    const w = () => (window.PXMotion && window.PX_MANIFEST && window.PXTemplates) ? this.setState({ man: window.PX_MANIFEST, ready: true }, () => { this.mountAll(); this.startStudio(); }) : setTimeout(w, 60); w(); }
+  componentDidUpdate() { this.mountAll(); }
+  componentWillUnmount() { cancelAnimationFrame(this.sraf); document.querySelectorAll('canvas[data-gm]').forEach(c => c.__px && c.__px.destroy()); }
+  saveSt(st) { this.setState({ st }); try { localStorage.setItem('pxl-studio-v1', JSON.stringify(st)); } catch (e) {} }
+  cur() { const st = this.state.st, T = window.PXTemplates.T[st.tpl]; return { st, T, fields: { ...T.fields, ...(st.fields[st.tpl] || {}) }, vis: st.vis[st.tpl] ?? T.vis }; }
+  startStudio() { let t = 0, last = performance.now();
+    const loop = now => { this.sraf = requestAnimationFrame(loop); const dt = (now - last) / 1000; last = now; const cv = document.querySelector('canvas[data-studio]'); if (!cv || !window.PXTemplates) return;
+      const r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const { st, T, fields, vis } = this.cur(); if (st.motion) t += dt;
+      if (cv.width !== T.w || cv.height !== T.h) return; window.PXTemplates.draw(cv.getContext('2d'), st.tpl, fields, st.theme, st.motion ? t : (PX_dur(vis) * .5), vis); };
+    const PX_dur = v => (window.PXMotion.modules[v] || { dur: 4 }).dur;
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => Promise.all(['800 40px Archivo', '700 40px Archivo', '400 40px Archivo', '500 20px "IBM Plex Mono"', '600 40px "IBM Plex Mono"', '400 40px Newsreader'].map(f => document.fonts.load(f).catch(() => {})))).then(() => { this.sraf = requestAnimationFrame(loop); }); }
+  mountAll() { const PX = window.PXMotion; if (!PX) return; const th = this.state.theme;
+    document.querySelectorAll('canvas[data-gm]').forEach(cv => { const id = cv.getAttribute('data-gm'); if (!PX.modules[id]) return; const inDark = !!cv.closest('#story,#production');
+      const t = inDark ? 'dark' : th; if (!cv.__px) cv.__px = PX.mount(cv, id, { theme: t, t: Math.random() * 2, opts: { transparent: true } }); else cv.__px.set('theme', t); }); }
+  renderVals() {
+    const s = this.state, T = 'var(--color-text-primary)', SF = 'var(--color-surface)', TR = 'transparent';
+    const L = (arr, f) => arr.map(f);
+    const groups = ['All', 'Video', 'Motion', 'Template', 'Campaign', 'Brand', 'Sound'];
+    const PT = window.PXTemplates, st = s.st, TT = PT ? PT.T : { statistic: { name: 'Statistic', code: 'TPL-01', w: 1080, h: 1080, group: 'Templates', platform: '', fields: {}, vis: '' } }, tp = TT[st.tpl] || TT.statistic;
+    const fieldsNow = { ...tp.fields, ...(st.fields[st.tpl] || {}) }, visNow = st.vis[st.tpl] ?? tp.vis;
+    const FL = { label: 'Category label', id: 'Content ID / page', number: 'Number', headline: 'Headline', body: 'Supporting line', footer: 'Footer line', quote: 'Quote', attribution: 'Attribution', steps: 'Steps — one per line: Name — description', items: 'Bullets — one per line', url: 'URL', cta: 'Button text', tag: 'Tag', details: 'Details — one per line: Key: value', note: 'Small note' };
+    const RW = { headline: 3, body: 3, quote: 4, steps: 7, items: 4, details: 3 };
+    const setField = (k, v) => { const cur = this.state.st; this.saveSt({ ...cur, fields: { ...cur.fields, [cur.tpl]: { ...(cur.fields[cur.tpl] || {}), [k]: v } } }); };
+    const fname = ext => { const c = this.cur(); return `PrivexLabs_${c.T.code.replace(/[^A-Za-z0-9-]+/g, '')}_${c.T.name.replace(/[^A-Za-z0-9]+/g, '')}_${c.st.theme}_${c.T.w}x${c.T.h}.${ext}`; };
+    const dl = (b, n) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const [mw, mh] = (s.modSize || '1920×1080').split('×').map(Number);
+    const exportMod = async (id, fmt) => { if (this.state.modBusy) return; const PXM = window.PXMotion, m = PXM.modules[id]; if (!m) return; const th = this.state.theme, base = `PrivexLabs_Anim_${id}_${m.name.replace(/[^A-Za-z0-9]+/g, '')}_${th}_${mw}x${mh}`;
+      const drawM = (ctx, t, W, H) => PXM.render(ctx, id, t, W, H, th); const prog = p => this.setState({ modBusy: `${id} · ${fmt} · ${Math.round(p * 100)}%` });
+      try { this.setState({ modBusy: `${id} · ${fmt} · 0%` });
+        if (fmt === 'PNG') dl(await window.PXExport.still(drawM, mw, mh, { format: 'png', t: m.dur * .55 }), base + '.png');
+        else if (fmt === 'WEBM') dl(await window.PXWebM(PXM, id, mw, mh, th, {}, { fps: 30, onProgress: prog }), base + '.webm');
+        else { const b = await window.PXExport.mp4(drawM, mw, mh, m.dur, prog); dl(b, base + (b.type.includes('mp4') ? '.mp4' : '.webm')); } }
+      catch (e) { console.warn('Export failed', e); } this.setState({ modBusy: null }); };
+    const dlBtns = id => ['PNG', 'WEBM', 'MP4'].map(f => ({ label: '↓ ' + f, go: () => exportMod(id, f) }));
+    const grp = {}; Object.entries(TT).forEach(([id, t]) => { (grp[t.group] = grp[t.group] || []).push([id, t]); });
+    return {
+      themeUpperG: s.theme.toUpperCase(),
+      modSizes: ['1920×1080', '1080×1080', '1080×1350', '1080×1920'].map(k => { const on = (s.modSize || '1920×1080') === k; return { label: k, bg: on ? T : TR, fg: on ? SF : 'var(--color-text-muted)', pick: () => this.setState({ modSize: k }) }; }),
+      modStatus: s.modBusy ? 'Exporting ' + s.modBusy + ' — keep this tab open' : 'PNG still · WebM loop · MP4 (real-time)',
+      stGroups: Object.entries(grp).map(([name, arr]) => ({ name: name.toUpperCase(), items: arr.map(([id, t]) => { const on = id === st.tpl; return { name: t.name, code: t.code, bg: on ? T : TR, fg: on ? SF : T, bd: on ? T : 'var(--color-border)', pick: () => this.saveSt({ ...this.state.st, tpl: id }) }; }) })),
+      stCamps: PT ? Object.keys(PT.CAMPAIGNS).map(n => ({ name: n, sw: { dark: '#0C110F', light: '#EFF2EC', viridian: '#0E5A4A' }[PT.CAMPAIGNS[n].theme], pick: () => { const cur = this.state.st, r = PT.applyCampaign(cur.tpl, n); if (r) this.saveSt({ ...cur, theme: r.theme, vis: { ...cur.vis, [cur.tpl]: r.vis }, fields: { ...cur.fields, [cur.tpl]: r.fields } }); } })) : [],
+      stThemes: [['dark', 'DARK'], ['light', 'LIGHT'], ['viridian', 'VIRIDIAN']].map(([k, label]) => ({ label, bg: st.theme === k ? T : TR, fg: st.theme === k ? SF : 'var(--color-text-muted)', pick: () => this.saveSt({ ...this.state.st, theme: k }) })),
+      stVis: visNow, onVis: e => { const cur = this.state.st; this.saveSt({ ...cur, vis: { ...cur.vis, [cur.tpl]: e.target.value } }); },
+      visOpts: [{ id: '', label: 'None' }].concat(window.PXMotion ? window.PXMotion.list().filter(m => /^M|^S/.test(m.id)).map(m => ({ id: m.id, label: m.id + ' — ' + m.name })) : []),
+      stFields: Object.keys(tp.fields).map(k => ({ label: FL[k] || k, val: fieldsNow[k], rows: RW[k] || 1, onChange: e => setField(k, e.target.value) })),
+      stW: tp.w, stH: tp.h, stCode: tp.code, stName: tp.name, stPlatform: tp.platform,
+      motionLabel: st.motion ? '❚❚ PAUSE MOTION' : '▶ PLAY MOTION', toggleMotion: () => this.saveSt({ ...this.state.st, motion: !this.state.st.motion }),
+      resetTpl: () => { const cur = this.state.st, f = { ...cur.fields }, v = { ...cur.vis }; delete f[cur.tpl]; delete v[cur.tpl]; this.saveSt({ ...cur, fields: f, vis: v }); },
+      fmts: ['PNG', 'JPG', 'PDF', 'WEBM', 'MP4'].map(k => { const on = (s.fmt || 'PNG') === k; return { label: k, bg: on ? T : TR, fg: on ? SF : 'var(--color-text-muted)', pick: () => this.setState({ fmt: k }) }; }),
+      scales: [[1, '1×'], [2, '2×'], [.5, '½×']].map(([k, label]) => { const on = (s.scale || 1) === k; return { label: label + ' · ' + Math.round(tp.w * k) + '×' + Math.round(tp.h * k), bg: on ? T : TR, fg: on ? SF : 'var(--color-text-muted)', pick: () => this.setState({ scale: k }) }; }),
+      fmtHint: ({ PNG: 'Lossless still. Best for social posts and slides.', JPG: 'Smaller still. Best for email and web ads.', PDF: 'Single page at print size. Best for covers, one-pagers and sharing.', WEBM: 'Seamless loop of the animated visual, encoded frame by frame. Plays on LinkedIn, X and the web.', MP4: 'Real-time recording of one loop (keep this tab open). MP4 in Chrome/Safari; falls back to WebM in other browsers.' })[s.fmt || 'PNG'] + ((s.fmt === 'WEBM' || s.fmt === 'MP4') && !visNow ? ' Pick a visual first to animate.' : ''),
+      exportLabel: s.busy ? 'EXPORTING… ' + s.busy : '↓ DOWNLOAD ' + (s.fmt || 'PNG'),
+      doExport: async () => { if (this.state.busy) return; const c = this.cur(), fmt = this.state.fmt || 'PNG', sc = this.state.scale || 1, PXT = window.PXTemplates, dur = (window.PXMotion.modules[c.vis] || { dur: 6 }).dur;
+        const draw = (ctx, t) => PXT.draw(ctx, c.st.tpl, c.fields, c.st.theme, t, c.vis);
+        const base = fname('x').replace(/_(\d+)x(\d+)\.x$/, '') + '_' + Math.round(c.T.w * sc) + 'x' + Math.round(c.T.h * sc);
+        try {
+          if (fmt === 'PNG' || fmt === 'JPG' || fmt === 'PDF') { this.setState({ busy: '' }); const b = await window.PXExport.still(draw, c.T.w, c.T.h, { format: fmt.toLowerCase(), scale: sc, t: dur * .55 }); dl(b, base + '.' + fmt.toLowerCase()); }
+          else { if (!c.vis) { this.setState({ busy: null }); return; } const W = Math.round(c.T.w * sc / 2) * 2, H = Math.round(c.T.h * sc / 2) * 2; let lastP = -1; const prog = p => { const q = Math.floor(p * 20) * 5; if (q !== lastP) { lastP = q; this.setState({ busy: q + '%' }); } };
+            const drawS = (ctx, t) => { ctx.setTransform(W / c.T.w, 0, 0, H / c.T.h, 0, 0); draw(ctx, t); };
+            if (fmt === 'WEBM') { const b = await window.PXWebM(window.PXMotion, drawS, W, H, null, null, { seconds: dur, fps: 30, onProgress: prog }); dl(b, base + '.webm'); }
+            else { const b = await window.PXExport.mp4(drawS, W, H, dur, prog); dl(b, base + (b.type.includes('mp4') ? '.mp4' : '.webm')); } }
+        } catch (e) { console.warn('Export failed', e); }
+        this.setState({ busy: null }); },
+      dlPng: () => { const cv = document.querySelector('canvas[data-studio]'); if (!cv) return; const c = this.cur(); window.PXTemplates.draw(cv.getContext('2d'), c.st.tpl, c.fields, c.st.theme, (window.PXMotion.modules[c.vis] || { dur: 4 }).dur * .55, c.vis); cv.toBlob(b => dl(b, fname('png'))); },
+      webmLabel: s.busy ? 'ENCODING… ' + s.busy : (visNow ? '↓ DOWNLOAD WEBM (ANIMATED)' : '↓ WEBM — PICK A VISUAL FIRST'),
+      dlWebm: async () => { if (this.state.busy || !window.PXWebM) return; const c = this.cur(); if (!c.vis) return; this.setState({ busy: '0%' }); let lastP = 0;
+        try { const b = await window.PXWebM(window.PXMotion, (ctx, t, W, H) => window.PXTemplates.draw(ctx, c.st.tpl, c.fields, c.st.theme, t, c.vis), c.T.w, c.T.h, null, null, { seconds: window.PXMotion.modules[c.vis].dur, fps: 30, onProgress: p => { const q = Math.floor(p * 20) * 5; if (q !== lastP) { lastP = q; this.setState({ busy: q + '%' }); } } }); dl(b, fname('webm')); }
+        catch (e) { console.warn('WebM export failed', e); } this.setState({ busy: null }); },
+      theme: s.theme, themeLabel: s.theme === 'dark' ? 'LIGHT MODE' : 'DARK MODE', toggle: () => this.setState({ theme: s.theme === 'dark' ? 'light' : 'dark' }),
+      toc: L([['00', 'STUDIO', 'studio'], ['01', 'STANDARD', 'standard'], ['02', 'MOTION', 'motion'], ['03', 'VISUAL', 'visual'], ['04', 'METAPHORS', 'metaphors'], ['05', 'STORY', 'story'], ['06', 'SOUND', 'sound'], ['07', 'PLATFORMS', 'platforms'], ['08', 'GUIDE', 'guide'], ['09', 'PRODUCTION', 'production'], ['10', 'MANIFEST', 'manifest'], ['11', 'FILES', 'files']], ([k, l, h]) => ({ k, l, href: '#' + h })),
+      tiles: L([['MOTION', 'Animation library', '23 reusable modules', 'PrivexLabs Animation Library.dc.html'], ['VIDEO', 'Brand film 01', '34s · 4 formats', 'PrivexLabs Brand Story.dc.html'], ['TEMPLATES', 'Social & marketing', '9 editable templates', 'PrivexLabs Social Templates.dc.html'], ['CAMPAIGNS', 'Three campaigns', '3 × 7 formats', 'PrivexLabs Campaigns.dc.html']], ([k, n, d, href]) => ({ k, n, d, href })),
+      questions: L([['What is this about?', 'One subject. If it takes two sentences, it is two assets.'], ['Why should someone care?', 'Name the cost, risk or opportunity in their terms.'], ['What should they remember?', 'A line they could repeat to a colleague.'], ['What should they do next?', 'One action, one URL.'], ['What is the ONE thing?', 'Write it first. Every frame, word and sound serves it.']], ([q, d], i) => ({ q, d, k: String(i + 1).padStart(2, '0'), w: i === 4 ? 800 : 600, c: i === 4 ? 'var(--color-brand-primary)' : T })),
+      behaviours: L([['Settle', 'M10', 'Things arrive into order. Scattered becomes aligned. Our primary entrance.'], ['Route', 'S01', 'Travel follows orthogonal paths with square corners. Never curves or arcs.'], ['Pulse', 'M15', 'Brass signals mark the moment of meaning. Sparing: under 5% of frame.'], ['Enclose', 'M13', 'A boundary draws around what matters. Privacy and control.'], ['Build', 'M14', 'Capability stacks layer by layer from the bottom up.']], ([n, m, d], i) => ({ n, m, d, k: String(i + 1).padStart(2, '0'), dl: dlBtns(m) })),
+      motionRules: L([['EASING', 'cubic-bezier(.2,0,0,1) for entrances; (.65,0,.35,1) for morphs. Back-ease only on the brass node pop.'], ['TIMING', 'UI 120/200/320ms. Film: enter 600–900ms, transition 1.2–1.4s, hold copy at least 2–3s.'], ['STAGGER', '70ms between words, 140ms between lines, up to 0.8s random delay across point fields.'], ['TYPOGRAPHY', 'Headlines mask-rise; statements word-stagger; questions type on behind a brass cursor; labels type on in mono.'], ['COLOUR MOVEMENT', 'Grey → viridian means “becoming active”. Brass appears only at the moment of meaning.'], ['TRANSITIONS', 'Grid wipe (X01), signal cut (X02) and boundary zoom (X03). Otherwise hard cuts on the beat.'], ['CAMERA', 'Slow push of up to 3.5% over a whole film. No parallax, shake or rotation.'], ['PACING', 'Something always moves, but only one thing leads. Short-form: a new idea every 3s.']], ([t, d]) => ({ t, d })),
+      visual: L([['Shapes', 'Squares and rounded boundary squares (2–9% radius). No circles, blobs or organic forms.'], ['Patterns', 'Dot grid (24/48px), hairline grid, registration marks at corners.'], ['Iconography', 'Lucide at 1.5px stroke, sized 16/20/24. Metaphor glyphs for section markers.'], ['Illustration', 'Diagrams only: 1.5px lines, square nodes, orthogonal connectors, mono labels.'], ['Photography', 'Documentary and contemporary, cool grade (−5 temp, −10 saturation), African context when relevant, never staged.'], ['3D', 'Only for physical infrastructure (servers, devices). Matte clay in neutral-200; no chrome, glass or glow.'], ['Lighting', 'Flat, even studio light. No lens flares, bloom or neon rim light.'], ['Texture', 'None. Flat token surfaces. Structure comes from hairlines, not noise or grain.'], ['Composition', '12-column grid. Type on one side, system on the other. Crop marks frame hero moments.'], ['Hierarchy', 'Mono label → Archivo headline → one supporting line → CTA. Max three levels per frame.'], ['Colour', 'Foundation, paper or viridian grounds. Viridian = active; brass = signal (under 5%). No gradients.'], ['CTA treatment', 'Solid 2px-radius block, sentence case, mono arrow. One per asset, always with a URL.']], ([t, d]) => ({ t, d })),
+      metaphors: L([['M10', 'TRANSFORMATION', 'Complexity → clarity', 'Scattered records settle into order.', 'Openers, discovery, consulting', '“From scattered to structured.” “Make sense of it.”'], ['M11', 'DATA', 'Data → intelligence', 'Raw points condense into a measurable result.', 'Outcomes, statistics, case studies', '“Your data already knows.” “Put it to work.”'], ['M12', 'AUTOMATION', 'Manual → automated', 'Irregular work in, ordered output out.', 'Workflow automation, operations', '“Less manual.” “Repetitive work should run itself.”'], ['M13', 'PRIVACY & CONTROL', 'Inside the boundary', 'Data moves freely inside; nothing leaves.', 'Private AI, on-prem, security', '“AI that stays inside.” “Your walls, your AI.”'], ['M14', 'INFRASTRUCTURE', 'Layered system', 'Capability is built layer by layer.', 'Infrastructure, architecture explainers', '“Built to operate.” “From model to workflow.”'], ['M15', 'INTEGRATION', 'Connected systems', 'Isolated systems join through one core.', 'Integration, AI in existing tools', '“AI inside the systems you already run.”'], ['M16', 'TRANSFORMATION', 'Problem → system', 'One pass turns tangled process into designed routes.', 'Before/after, strategy', '“Solve the problem, not the trend.”'], ['M17', 'INTELLIGENCE', 'Knowledge index', 'Documents become a structured, searchable index.', 'RAG, document intelligence, knowledge', '“Every answer, from your documents.”']], ([id, topic, name, idea, use, lines]) => ({ id, topic, name, idea, use, lines, dl: dlBtns(id) })),
+      concepts: L([['A', 'Inside', 'Scattered data finds order, connects, becomes a system, and the system’s boundary closes into our mark.', 'Selected. It carries the full arc with no narrator, and it ends on the logo, so the brand is the takeaway.', 'PRODUCED'], ['B', 'The pile', 'A stack of manual tasks grows until one line starts routing them away, one by one.', 'Strong for automation. Too narrow for the brand; kept as the CMP-03 story.', 'CAMPAIGN'], ['C', 'One line', 'A single orthogonal line travels from a question to a working system in one unbroken take.', 'Elegant, but abstract without data. Kept as a 6s bumper (S01 + L02).', 'BUMPER']], ([k, n, log, why, status]) => ({ k, n, log, why, status, bd: k === 'A' ? 'var(--color-brand-primary)' : 'var(--color-border)', sc: k === 'A' ? 'var(--color-brand-primary)' : 'var(--color-text-muted)' })),
+      beats: L([['00–05s', '01 Problem', 'Fragments of documents, emails and logs drift. “Your business is full of data.”', 'Room tone. Scattered soft ticks (Tick_01).'], ['05–10s', '02 Data', 'Fragments settle into a grid; a brass scan finds nothing moving. “Most of it just sits there.”', 'Ticks align to a slow grid; silence under the scan.'], ['10–16s', '03 Intelligence', 'Orthogonal routes connect nodes; brass signals travel. “Connected, it starts to mean something.”', 'Connect_01 on each route; Pulse_01 on signals.'], ['16–22s', '04 System', 'Points regroup into four layers; a private boundary draws. “Built into a system you control.”', 'Bed swells; room tone drops as the boundary closes.'], ['22–27s', '05 Capability', 'Outputs flow to operations, customers and decisions. “Working inside your business.”', 'Rhythmic pulse at 96 BPM.'], ['27–34s', '06 Mark', 'The boundary shrinks into the mark; the P trace draws; the brass node lands. “Your data. Your AI. Your infrastructure.”', 'Resolve_01 sting on the node; 1.5s of silence to end.']], ([t, b, p, s]) => ({ t, b, p, s })),
+      sounds: L([['Tick', 'PrivexLabs_SFX_Tick_01.wav', '8ms filtered click, 2.8kHz', 'Points appearing, fragments, type-on'], ['Pulse', 'PrivexLabs_SFX_Pulse_01.wav', 'Soft sine blip, 660Hz, 120ms', 'Brass signals, CTA node blink'], ['Connect', 'PrivexLabs_SFX_Connect_01.wav', 'Two-note rise, 440→660Hz', 'Lines connecting, routes completing'], ['Cut', 'PrivexLabs_SFX_Cut_01.wav', 'Filtered noise sweep, 350ms', 'X01/X02 transitions only'], ['Resolve', 'PrivexLabs_SFX_Resolve_01.wav', 'Fifth + octave chord, 1.6s decay', 'Logo node landing; end cards'], ['Ambient bed', 'PrivexLabs_SFX_AmbientBed_20s.wav', 'Low sine drone, A1 + E2, slow swell', 'Under loops and films']], ([n, f, d, u]) => ({ n, f, d, u })),
+      platforms: L([['LinkedIn feed', 'Portrait / square', '1080×1350 · 1080×1080', '64px margins', '6–30s', 'Headline top-left; system visual bottom; mono category label.'], ['LinkedIn ad / link', 'Landscape', '1200×627', 'Keep text out of the bottom 15%', 'Static', 'Headline left, visual right, CTA in copy.'], ['LinkedIn document', 'Carousel PDF', '1080×1350', '96px margins', '6–10 slides', 'Cover = question; slide per step; last slide = CTA.'], ['Instagram feed', 'Portrait', '1080×1350', 'Centre 1080×1080 must read alone', '≤30s', 'Visual-led; headline 100px+.'], ['Stories / Reels', 'Vertical', '1080×1920', 'Top 250px, bottom 340px, right 120px', '6–15s', 'Hook in 1s; stacked headline; CTA above the bottom safe zone.'], ['TikTok / Shorts', 'Vertical', '1080×1920', 'As Reels, plus the bottom 400px on TikTok', '9–30s', 'Faster cuts (2s); on-screen text for every beat.'], ['X', 'Landscape / square', '1600×900 · 1080×1080', 'Centre-weighted crop', '≤15s', 'Single statement; big type; mono label.'], ['YouTube', 'Landscape', '1920×1080', 'Title-safe 90%', '30s–4m', 'Brand film, explainers; 1280×720 thumbnail.'], ['Display / web ads', 'Various', '1200×627 · 300×250 · 728×90', 'Logo always visible', '≤15s loop', 'One metaphor loop + headline + CTA.'], ['Presentations', '16:9', '1920×1080', '104px margins', '—', 'TPL-09 cover; hairline dividers; a dark band for technical slides.']], ([n, f, s, z, l, c]) => ({ n, f, s, z, l, c })),
+      recipes: L([['01', 'Create a new social post', ['Write the ONE thing in one sentence.', 'Pick the category label (01 / PRIVATE AI …) and content ID.', 'Choose a template: number = TPL-01, principle = TPL-02, steps = TPL-03.', 'Pick a metaphor by message (section 04).', 'Edit the copy in place; check contrast; export PNG at 1×.']],
+        ['02', 'Modify a template', ['Duplicate the template file; never edit the master.', 'Click any text to edit; keep the three-level hierarchy.', 'Swap the visual by changing data-pm to any module ID.', 'Use the Tweaks panel for theme, motion freeze and safe zones.', 'Name the export PrivexLabs_Social_[Subject]_[NN]_[Size].png.']],
+        ['03', 'Create a new advertisement', ['Start from a campaign concept or write a new one (framework A).', 'Build the hero 16:9 first, then recompose for each format.', 'Motion: metaphor loop → headline → proof → end card.', 'Add sound from the kit; check it muted.', 'Export all formats; log them in the manifest.']],
+        ['04', 'Make a 15s short-form video', ['0–2s hook: a moving metaphor plus a question or claim.', '2–5s idea: one headline (T01 mask rise).', '5–10s proof: metaphor resolves, or a number counts (T05).', '10–12s remember: the line to repeat.', '12–15s end card: mark, CTA, URL (C01 + L01 hold).']],
+        ['05', 'Adapt between platforms', ['Keep the ONE thing and the metaphor; change the composition.', 'Landscape: type left, system right.', 'Portrait: headline top, system centre, CTA bottom.', 'Vertical: respect safe zones; stack the headline; enlarge type by 20%.', 'Re-time motion: vertical cuts 20% faster.']],
+        ['06', 'Combine assets', ['Grounds: signal field (M01) or hairline grid (M02).', 'One metaphor per frame.', 'Type from the T-modules or template markup.', 'Transitions only between ideas, never within.', 'Always end on L01 (hold) or an end card.']],
+        ['07', 'Choose a visual metaphor', ['Data or value → M11. Mess → order → M10.', 'Automation → M12. Privacy or control → M13.', 'Infrastructure → M14. Integration → M15.', 'Strategy or before/after → M16. Knowledge or documents → M17.', 'Still unsure? Go back to the ONE thing.']],
+        ['08', 'Use type and motion', ['Archivo 800 display, tracking −4 to −5%.', 'Newsreader for quotes and ideas; Plex Mono for labels and data.', 'Minimum 24px in 1080p frames.', 'Hold each line 2–3s before the next.', 'Accent one phrase in viridian per headline.']]], ([k, n, st]) => ({ k, n, s: st.map((t, i) => ({ t, i: String(i + 1).padStart(2, '0') })) })),
+      dos: ['Write the ONE thing before designing.', 'Use token colours only; viridian means active, brass means signal.', 'Compose natively for each format.', 'Make every asset readable with the sound off.', 'Pair every number with its source.', 'End every motion asset on the mark or an end card.'],
+      donts: ['Robots, humanoids, glowing brains, circuit boards, neural-net webs.', 'Neon, holograms, lens flares, gradients, glassmorphism.', 'Random code screens or fake dashboards as decoration.', 'Curves, arcs, bouncing or rotating elements.', 'Hype words: revolutionary, game-changing, unleash, supercharge.', 'Exclamation marks or emoji.', 'More than one CTA, or brass as a large fill.', 'Invented statistics or unattributed client claims.'],
+      pipeline: L([['Idea', 'A problem worth talking about, with a source', 'Content ID PXC-YYYY-NNN'], ['Creative concept', 'The ONE thing + who it is for', 'Framework A: brief'], ['Visual metaphor', 'One module from the library', 'Section 04 decision table'], ['Copy', 'Label, headline, line, CTA', 'Framework B: copy formulas'], ['Storyboard', 'Six beats, muted-first', 'Framework C: storyboard'], ['Design', 'Hero frame on a template', 'TPL-01…09'], ['Animation', 'Assemble modules on the beats', 'px-motion.js · animations-v3'], ['Sound', 'Cues from the kit on the beats', 'Sound/PrivexLabs_SFX_*.wav'], ['Render', 'Master at 1920×1080 or 1080×1920', 'Share → Export → Video'], ['Platform adaptation', 'Recompose per format', 'Section 07 specs'], ['Export', 'Named files + manifest row', 'Naming convention'], ['Publish', 'Schedule, measure, repurpose', 'Status: PUBLISHED → REPURPOSE']], ([n, o, t], i) => ({ n, o, t, k: String(i + 1).padStart(2, '0'), c: i === 11 ? 'var(--color-brand-accent)' : 'var(--color-brand-primary)' })),
+      frameworks: L([['A', 'Creative brief', [['ONE THING', 'The sentence the audience should repeat.'], ['AUDIENCE', 'Role, sector, what they worry about.'], ['PILLAR', 'Solutions · Infrastructure · Knowledge · AI Engine · PrivexBot'], ['METAPHOR', 'Module ID + why.'], ['PROOF', 'The number, case or principle, with a source.'], ['CTA', 'One action + URL.']]], ['B', 'Copy formulas', [['PROBLEM', '“[Cost] is hiding in [place].”'], ['OWNERSHIP', '“Your [asset]. Your AI. Your [control].”'], ['CONTRAST', '“Less [pain]. More [capability].”'], ['QUESTION', '“Where can AI [outcome] in your [process]?”'], ['PROOF', '“[Number] [unit] — [what changed].”'], ['RULE', 'Sentence case, no hype, no exclamation marks.']]], ['C', 'Storyboard — six beats', [['1 HOOK', 'Motion first; the problem is visible.'], ['2 TENSION', 'Why it matters, in one line.'], ['3 TURN', 'The metaphor transforms.'], ['4 PROOF', 'Number, system or principle.'], ['5 REMEMBER', 'The ONE thing, held for 2–3s.'], ['6 ACT', 'End card: mark, CTA, URL.']]]], ([k, n, rows]) => ({ k, n, rows: rows.map(([a, b]) => ({ a, b })) })),
+      groups: groups.map(g => ({ l: g.toUpperCase(), bg: s.group === g ? T : TR, fg: s.group === g ? SF : T, bd: s.group === g ? T : 'var(--color-border)', pick: () => this.setState({ group: g }) })),
+      manifest: s.man.filter(a => s.group === 'All' || a.group === s.group).map(a => ({ ...a, ec: /Finished/.test(a.editable) ? 'var(--color-text-muted)' : 'var(--color-brand-primary)' })),
+      tree: 'PrivexLabs/\n├── Brand/             logo, mark, favicon, avatar (SVG)\n├── Animation-Library/ WebM loops + GIFs from px-motion\n├── Graphics/          patterns + metaphor glyphs (SVG)\n├── Templates/         editable SVG templates\n├── Social/            template PNG exports\n├── Campaigns/         CMP-01 · CMP-02 · CMP-03 PNGs\n├── Presentations/     cover exports\n├── Sound/             SFX kit (WAV)\n├── Source/            px-motion.js · brand-story.jsx\n└── Documentation/     README · manifest (json/csv) · briefs\n\nLive sources (project root):\n  PrivexLabs Creative Engine.dc.html\n  PrivexLabs Animation Library.dc.html\n  PrivexLabs Brand Story.dc.html\n  PrivexLabs Social Templates.dc.html\n  PrivexLabs Campaigns.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>
